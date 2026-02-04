@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Romantic Apology</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background: linear-gradient(to bottom, #ffe6f2, #ffb3ba);
+            color: #333;
+            padding: 50px;
+            overflow: hidden;
+            position: relative;
+        }
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 2em;
+            animation: float 6s linear infinite;
+            opacity: 0.7;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 2s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        .pulse {
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        h1, h2 {
+            margin-bottom: 20px;
+        }
+        #sorry { font-size: 1.5em; color: #ff69b4; }
+        #love { font-size: 2.5em; color: #ff1493; }
+        #extra { font-size: 1.2em; color: #d2691e; }
+        button {
+            font-size: 1.5em;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            opacity: 0;
+            animation: fadeIn 1s ease-in-out 5s forwards;
+        }
+        button:hover { transform: scale(1.1); }
+        #message { font-size: 1.2em; margin-top: 20px; opacity: 0; }
+        #finalLove { font-size: 1.5em; color: #ff1493; margin-top: 10px; opacity: 0; animation: fadeIn 2s ease-in-out 1s forwards; }
+        #forever { font-size: 1.2em; color: #8b0000; opacity: 0; animation: fadeIn 2s ease-in-out 3s forwards; }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, #ff69b4, #ff1493);
+            border-radius: 50%;
+            animation: confettiFall 3s linear forwards;
+            opacity: 0;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts -->
+    <div class="heart" style="left: 10%; animation-delay: 0s;">❤️</div>
+    <div class="heart" style="left: 30%; animation-delay: 1s;">💖</div>
+    <div class="heart" style="left: 50%; animation-delay: 2s;">💕</div>
+    <div class="heart" style="left: 70%; animation-delay: 3s;">💗</div>
+    <div class="heart" style="left: 90%; animation-delay: 4s;">💓</div>
+
+    <div id="sorry" class="fade-in">Sorry for making you angry, my love.</div>
+    <div id="love" class="fade-in pulse" style="animation-delay: 2s;">I love you</div>
+    <div id="extra" class="fade-in" style="animation-delay: 4s;">You mean everything to me.</div>
+    <button id="yesButton">Yes</button>
+    <div id="message"></div>
+    <div id="finalLove">I love you, Dholu</div>
+    <div id="forever">Forever yours.</div>
+
+    <script>
+        // Generate confetti on click
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        document.getElementById('yesButton').addEventListener('click', function() {
+            document.getElementById('message').innerText = 'I knew it you are my Queen';
+            document.getElementById('message').style.opacity = '1';
+            this.style.display = 'none';
+            createConfetti();
+            // Optional sound (uncomment if you add an audio file)
+            // const audio = new Audio('chime.mp3'); audio.play();
+        });
+    </script>
+</body>
+</html>
